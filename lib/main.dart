@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+
+import 'embedded_page_native.dart'
+    if (dart.library.js_interop) 'embedded_page_web.dart';
 
 void main() {
   runApp(
@@ -22,51 +24,16 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class Home extends StatefulWidget {
+class Home extends StatelessWidget {
   const Home({super.key});
-
-  @override
-  State<Home> createState() => _HomeState();
-}
-
-class _HomeState extends State<Home> {
-  bool isPageLoaded = false;
-  late WebViewController controller;
-
-  @override
-  void initState() {
-    super.initState();
-    controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onProgress: (int progress) {
-            // Update loading bar.
-          },
-          onPageStarted: (String url) {},
-          onPageFinished: (_) {
-            setState(() {
-              isPageLoaded = true;
-            });
-          },
-        ),
-      )
-      ..loadRequest(Uri.parse('https://dev-angular-emb.vietlottsms.vn/'));
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Embedded Web')),
-      body: isPageLoaded
-          ? WebViewWidget(controller: controller)
-          : const Center(
-              child: SizedBox(
-                  height: 40, width: 40, child: CircularProgressIndicator())),
+      body: const EmbeddedPage(
+        url: 'https://dev-angular-emb.vietlottsms.vn/',
+      ),
     );
   }
 }
-
-//'https://dev-partnertest-emb.vietlottsms.vn/'
-// controller.loadUrl('assets/html/index.html');
-// WebViewWidget(controller: controller)
