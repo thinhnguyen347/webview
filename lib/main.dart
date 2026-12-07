@@ -29,10 +29,12 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Embedded Web')),
-      body: const EmbeddedPage(
-        url: 'https://dev-angular-emb.vietlottsms.vn/',
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Embedded Web')),
+        body: const EmbeddedPage(
+          url: 'https://dev-angular-emb.vietlottsms.vn/',
+        ),
       ),
     );
   }
